@@ -14,22 +14,24 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BottleFill.Data.LevelDefinition
   levelId: 
   seed: 0
-  useCustomLayout: 0
+  useCustomLayout: 1
   reward: 0
   bottles:
   - capacity: 4
-    position: {x: 0, y: 0}
-    scale: 0
+    position: {x: -4.79, y: -12.27}
+    scale: 0.59
     initialLayers:
     - color: {fileID: 11400000, guid: fe8d22ddc65f75247b96cc9f0dde02ef, type: 2}
       frozen: 1
   - capacity: 4
-    position: {x: 0, y: 0}
-    scale: 0
+    position: {x: 4.73, y: -12.28}
+    scale: 0.59
     initialLayers: []
   dropColors:
   - {fileID: 11400000, guid: fe8d22ddc65f75247b96cc9f0dde02ef, type: 2}
   - {fileID: 11400000, guid: ffc6c5135e7925b459e20fee66ed96e7, type: 2}
   - {fileID: 11400000, guid: 92619cda45c97e3438d2e8ee0cc3514a, type: 2}
-  dispensers: []
+  dispensers:
+  - position: {x: 0, y: 0}
+    colors: []
   goals: []

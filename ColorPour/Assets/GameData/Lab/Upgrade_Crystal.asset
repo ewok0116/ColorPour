@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eb4ecf634d34aac43bc20f435aa676dc, type: 3}
+  m_Name: Upgrade_Crystal
+  m_EditorClassIdentifier: Assembly-CSharp::BottleFill.Meta.Lab.LabUpgradeDefinition
+  id: crystal
+  displayName: Crystal
+  cost: 500
+  icon: {fileID: 7903773673659653309, guid: 7bf0a3bc559a5c54582ec6ba569d94ba, type: 3}
+  unlockAfterLevel: 0
+  requires: {fileID: 11400000, guid: 9314e6a9251dd564b9104a05e5dce6c1, type: 2}

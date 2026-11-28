@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 5d7f7fe68175cd74d85761609aa9501c
+guid: fe7740b773fe50c4e9b135f5b6381ab7
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 1377782082025578962
-    second: Meshy_AI_balanced_cute_lab_background_0
+      213: -3678096668169532161
+    second: Meshy_AI_cute_lab_gold_coin_icon.png_nobg_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -100,13 +100,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Meshy_AI_balanced_cute_lab_background_0
+      name: Meshy_AI_cute_lab_gold_coin_icon.png_nobg_0
       rect:
         serializedVersion: 2
         x: 0
-        y: 0
-        width: 864
-        height: 1536
+        y: 131
+        width: 899
+        height: 893
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -115,8 +115,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 2d16809f08dde1310800000000000000
-      internalID: 1377782082025578962
+      spriteID: ffc05345196c4fcc0800000000000000
+      internalID: -3678096668169532161
       vertices: []
       indices: 
       edges: []
@@ -135,7 +135,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Meshy_AI_balanced_cute_lab_background_0: 1377782082025578962
+      Meshy_AI_cute_lab_gold_coin_icon.png_nobg_0: -3678096668169532161
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

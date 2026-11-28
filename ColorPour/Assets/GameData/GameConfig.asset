@@ -17,4 +17,8 @@ MonoBehaviour:
   mixTable: {fileID: 11400000, guid: a7a8a4af0c05d624681034ae76c0600a, type: 2}
   scoring: {fileID: 11400000, guid: 7a8b7b380e6dd9b45824ffe31fe20e41, type: 2}
   defaultLevelReward: 50
-  labCatalog: {fileID: 0}
+  labCatalog: {fileID: 11400000, guid: d00d294a57c8a4545813e3eb6c9f1a17, type: 2}
+  coinPacks:
+  - {fileID: 11400000, guid: e0ac4ea6d1c35124b9933b43deccc3bf, type: 2}
+  - {fileID: 11400000, guid: 14711bef2ad1afc4cb892e9b07de2a11, type: 2}
+  - {fileID: 11400000, guid: c3c1fd5e376802b4eb71ded346f9313c, type: 2}

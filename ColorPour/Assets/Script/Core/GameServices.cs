@@ -4,6 +4,7 @@ using System.Threading.Tasks;
 using BottleFill.Core.Save;
 using BottleFill.Meta;
 using BottleFill.Meta.Lab;
+using BottleFill.Meta.Store;
 using UnityEngine;
 
 namespace BottleFill.Core
@@ -20,6 +21,8 @@ namespace BottleFill.Core
 
         public static GameServices Instance =>
             instance ?? throw new InvalidOperationException("GameServices hazir degil. Once InitializeAsync cagrilmali.");
+
+        public static bool IsReady => instance != null;
 
         public static Task<GameServices> InitializeAsync(GameConfig config) =>
             initialization ??= CreateAsync(config);
@@ -38,6 +41,7 @@ namespace BottleFill.Core
         public Wallet Wallet { get; }
         public LevelProgress Progress { get; }
         public LabModel Lab { get; }
+        public CoinShop CoinShop { get; }
 
         private GameServices(GameConfig config, ISaveStorage storage, PlayerData data)
         {
@@ -47,6 +51,7 @@ namespace BottleFill.Core
             Wallet = new Wallet(data.coins);
             Progress = new LevelProgress(data.highestUnlockedLevel);
             Lab = new LabModel(config.LabCatalog, data.ownedLabUpgrades, Wallet, Progress);
+            CoinShop = new CoinShop(config.CreatePurchaseService(), Wallet);
 
             Wallet.Changed += _ => Save();
             Progress.Changed += Save;
@@ -70,21 +75,38 @@ namespace BottleFill.Core
             return reward;
         }
 
+        /// <summary>Oyuncunun su anki durumunun kaydedilebilir kopyasi.</summary>
+        public PlayerData CreateSnapshot() => new PlayerData
+        {
+            coins = Wallet.Coins,
+            highestUnlockedLevel = Progress.HighestUnlocked,
+            ownedLabUpgrades = new List<string>(Lab.OwnedIds)
+        };
+
         private async void Save()
         {
             try
             {
-                await storage.SaveAsync(new PlayerData
-                {
-                    coins = Wallet.Coins,
-                    highestUnlockedLevel = Progress.HighestUnlocked,
-                    ownedLabUpgrades = new List<string>(Lab.OwnedIds)
-                });
+                await storage.SaveAsync(CreateSnapshot());
             }
             catch (Exception e)
             {
                 Debug.LogException(e);
             }
+        }
+
+        /// <summary>
+        /// SADECE TEST ICIN: oyuncu verisini degistirip kaydeder ve servisleri sifirlar.
+        /// Cagirdiktan sonra sahne yeniden yuklenmeli; servisler yeni veriyle bastan kurulur.
+        /// </summary>
+        public static async Task RewriteSaveForTestingAsync(Action<PlayerData> change)
+        {
+            var current = Instance;
+            var data = current.CreateSnapshot();
+            change(data);
+
+            await current.storage.SaveAsync(data);
+            ResetStatics();
         }
 
 #if UNITY_EDITOR

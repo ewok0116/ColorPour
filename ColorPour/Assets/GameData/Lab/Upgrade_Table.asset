@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eb4ecf634d34aac43bc20f435aa676dc, type: 3}
+  m_Name: Upgrade_Table
+  m_EditorClassIdentifier: Assembly-CSharp::BottleFill.Meta.Lab.LabUpgradeDefinition
+  id: table
+  displayName: table
+  cost: 50
+  icon: {fileID: 6216116204910949086, guid: b5d5174b99bbe8341ba38d118c0fbe35, type: 3}
+  unlockAfterLevel: 0
+  requires: {fileID: 0}

@@ -359,7 +359,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BottleFill.Gameplay.DispenserView
   drop: {fileID: 818873296633028189}
-  nextDrop: {fileID: 818873296633028189}
+  nextDrop: {fileID: 7022166476912808589}
   dragOffset: {x: 0, y: 0.4}
   draggingSortingOrder: 100
 --- !u!212 &3424326964033685167

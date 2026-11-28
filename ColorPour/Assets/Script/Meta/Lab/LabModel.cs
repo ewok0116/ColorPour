@@ -12,6 +12,28 @@ namespace BottleFill.Meta.Lab
         Locked          // On kosul item alinmamis
     }
 
+    public enum ThemeState
+    {
+        Completed,  // Tum esyalari alinmis
+        Current,    // Oyuncu su an bu alanda
+        Locked      // Henuz gelinmemis
+    }
+
+    /// <summary>Bir esyanin satin alma sartlarinin her biri ayri ayri saglaniyor mu.</summary>
+    public readonly struct PurchaseRequirements
+    {
+        public bool LevelMet { get; }
+        public bool PrerequisiteMet { get; }
+        public bool CanAfford { get; }
+
+        public PurchaseRequirements(bool levelMet, bool prerequisiteMet, bool canAfford)
+        {
+            LevelMet = levelMet;
+            PrerequisiteMet = prerequisiteMet;
+            CanAfford = canAfford;
+        }
+    }
+
     /// <summary>
     /// Laboratuvarin durumu: hangi item'lar alinmis, hangi temadayiz,
     /// ne satin alinabilir. Aktif tema kaydedilmez; alinan item'lardan hesaplanir.
@@ -54,6 +76,25 @@ namespace BottleFill.Meta.Lab
 
         public bool IsOwned(LabUpgradeDefinition upgrade) => owned.Contains(upgrade.Id);
 
+        public ThemeState GetThemeState(LabTheme theme)
+        {
+            if (IsThemeComplete(theme)) return ThemeState.Completed;
+            return theme == CurrentTheme ? ThemeState.Current : ThemeState.Locked;
+        }
+
+        /// <summary>Alanda kac esyanin alindigi ve toplam esya sayisi.</summary>
+        public (int owned, int total) GetThemeProgress(LabTheme theme)
+        {
+            int owned = 0, total = 0;
+            foreach (var upgrade in theme.Upgrades)
+            {
+                if (upgrade == null) continue;
+                total++;
+                if (IsOwned(upgrade)) owned++;
+            }
+            return (owned, total);
+        }
+
         public bool IsThemeComplete(LabTheme theme)
         {
             foreach (var upgrade in theme.Upgrades)
@@ -61,15 +102,22 @@ namespace BottleFill.Meta.Lab
             return true;
         }
 
+        /// <summary>Sartlarin her birini ayri ayri doner; kartta hangi sartin eksik oldugunu gostermek icin.</summary>
+        public PurchaseRequirements GetRequirements(LabUpgradeDefinition upgrade) =>
+            new PurchaseRequirements(
+                // Leveller sirayla acildigi icin HighestUnlocked = tamamlanan level sayisi.
+                levelMet: progress.HighestUnlocked >= upgrade.UnlockAfterLevel,
+                prerequisiteMet: upgrade.Requires == null || IsOwned(upgrade.Requires),
+                canAfford: wallet.CanAfford(upgrade.Cost));
+
         public PurchaseStatus GetStatus(LabUpgradeDefinition upgrade)
         {
             if (IsOwned(upgrade)) return PurchaseStatus.Owned;
 
-            // Leveller sirayla acildigi icin HighestUnlocked = tamamlanan level sayisi.
-            if (progress.HighestUnlocked < upgrade.UnlockAfterLevel) return PurchaseStatus.LevelLocked;
-
-            if (upgrade.Requires != null && !IsOwned(upgrade.Requires)) return PurchaseStatus.Locked;
-            if (!wallet.CanAfford(upgrade.Cost)) return PurchaseStatus.NotEnoughCoins;
+            var req = GetRequirements(upgrade);
+            if (!req.LevelMet) return PurchaseStatus.LevelLocked;
+            if (!req.PrerequisiteMet) return PurchaseStatus.Locked;
+            if (!req.CanAfford) return PurchaseStatus.NotEnoughCoins;
             return PurchaseStatus.Available;
         }
 
